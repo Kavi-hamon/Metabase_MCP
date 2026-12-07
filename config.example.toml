@@ -1,0 +1,36 @@
+# metabase-mcp configuration.
+# Copy to ~/.config/metabase-mcp/config.toml (or point METABASE_MCP_CONFIG at it).
+# No secrets go in this file: run `metabase-mcp login <instance>` to store a credential.
+
+[defaults]
+# Rows returned per query (hard limit 2000).
+max_rows = 200
+timeout = 60
+
+# Relations run_query and run_question may read. Patterns, case-insensitive:
+#   "*"              everything (the read-only and function checks still apply)
+#   "schema.*"       every table in a schema
+#   "schema.table"   one table
+#   "prefix*"        tables whose name starts with prefix, in any schema
+#   "table"          a table with that name, in any schema
+# The default allows only the database catalog (information_schema, pg_catalog): table and column
+# names, no data. Add the tables Claude may read; leave tables with personal data off.
+allowed_relations = ["information_schema.*", "pg_catalog.*"]
+
+# Column names whose values are never returned, and which may not appear in SQL. Regular expressions,
+# matched case-insensitively against the column name in snake_case (phoneNumber -> phone_number).
+# Leave this key out to use the built-in list (passwords, tokens, email, phone, names, national IDs,
+# bank and card numbers, birth dates, addresses, locations). Set it to [] to turn redaction off.
+# A bare "name" column is not redacted by default, because it is usually a product or category name.
+# redact_columns = ['^name$', '(^|_)email($|_)']
+
+[instances.analytics]
+url = "https://metabase.example.com"
+description = "Company BI"
+allowed_relations = ["information_schema.*", "pg_catalog.*", "public.orders", "public.products", "reporting.*"]
+
+[instances.staging]
+url = "https://metabase.staging.example.com"
+description = "Staging: migration and schema checks only"
+allowed_relations = ["schema_migrations*", "information_schema.*", "pg_catalog.*"]
+max_rows = 50

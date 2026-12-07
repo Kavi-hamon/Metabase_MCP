@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "metabase-mcp"
+version = "0.1.0"
+description = "A local, read-only Metabase MCP server for Claude, with an SQL guard, table allow-list and PII redaction."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["metabase", "mcp", "claude", "model-context-protocol", "sql"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Database",
+]
+
+[project.scripts]
+metabase-mcp = "metabase_mcp.__main__:main"
+
+[tool.setuptools]
+packages = ["metabase_mcp"]

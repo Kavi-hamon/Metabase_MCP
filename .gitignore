@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+.env
+.env.*
+# Real configs and credentials stay on your machine
+config.toml
+config.local.toml
+credentials/
+*.json.tmp
